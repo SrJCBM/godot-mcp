@@ -1262,7 +1262,6 @@ func _capture_screenshot_async(params: Dictionary) -> void:
         quit(1)
         return
 
-    img.flip_y()
     var err = img.save_png(output_path)
     if err != OK:
         log_error("Failed to save PNG to: " + output_path + " (error " + str(err) + ")")
@@ -1310,7 +1309,6 @@ func _capture_scene_screenshot_async(params: Dictionary) -> void:
         quit(1)
         return
 
-    img.flip_y()
     var err = img.save_png(output_path)
     if err != OK:
         log_error("Failed to save PNG to: " + output_path + " (error " + str(err) + ")")
