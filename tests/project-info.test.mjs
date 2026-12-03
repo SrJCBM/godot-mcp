@@ -30,12 +30,14 @@ async function projectInfo(config) {
   }
 }
 
-test('get_project_info returns the configured Unicode project name', async () => {
+const skipGodot = !process.env.GODOT_PATH ? 'Set GODOT_PATH to a Godot executable' : false;
+
+test('get_project_info returns the configured Unicode project name', { skip: skipGodot }, async () => {
   const { info } = await projectInfo('config_version=5\n[application]\nconfig/name="La Última Mesa"\n');
   assert.equal(info.name, 'La Última Mesa');
 });
 
-test('get_project_info falls back to the folder when no name is configured', async () => {
+test('get_project_info falls back to the folder when no name is configured', { skip: skipGodot }, async () => {
   const { info, folder } = await projectInfo('config_version=5\n[application]\n');
   assert.equal(info.name, folder);
 });
